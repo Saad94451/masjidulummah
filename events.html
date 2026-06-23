@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upcoming events at Masjid Ul Ummah — halaqahs, family nights, youth programs, Ramadan events, and community gatherings.">
+    <title>Events | Masjid Ul Ummah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+    <div class="announcement-stack" aria-label="Masjid announcements">
+        <div class="announcement-bar prayer-announcement">
+            <div class="announcement-text">
+                <div class="announcement-group">
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Namaz Timings: Fajr 5:00 AM | Dhuhr 12:45 PM | Asr 5:00 PM | Maghrib Sunset | Isha 8:30 PM</span>
+                    <span class="announcement-item"><i class="fa-solid fa-book-quran"></i> Weekly programs for families, youth, sisters, and new Muslims — all welcome</span>
+                </div>
+                <div class="announcement-group" aria-hidden="true">
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Namaz Timings: Fajr 5:00 AM | Dhuhr 12:45 PM | Asr 5:00 PM | Maghrib Sunset | Isha 8:30 PM</span>
+                    <span class="announcement-item"><i class="fa-solid fa-book-quran"></i> Weekly programs for families, youth, sisters, and new Muslims — all welcome</span>
+                </div>
+            </div>
+        </div>
+        <div class="announcement-bar eid-announcement">
+            <div class="announcement-text">
+                <div class="announcement-group">
+                    <span class="announcement-item"><i class="fa-solid fa-star-and-crescent"></i> Community dinner this Friday after Maghrib — all families welcome</span>
+                    <span class="announcement-item"><i class="fa-solid fa-mug-hot"></i> Tea and reminders every Saturday after Isha | Sisters' circle every Sunday</span>
+                </div>
+                <div class="announcement-group" aria-hidden="true">
+                    <span class="announcement-item"><i class="fa-solid fa-star-and-crescent"></i> Community dinner this Friday after Maghrib — all families welcome</span>
+                    <span class="announcement-item"><i class="fa-solid fa-mug-hot"></i> Tea and reminders every Saturday after Isha | Sisters' circle every Sunday</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shell">
+        <section class="site-card">
+            <nav class="nav" aria-label="Main navigation">
+                <a class="brand" href="index.html"><img src="images/logonew.jpeg" alt="Masjid Ul Ummah logo" class="brand-logo"></a>
+                <div class="menu">
+                    <a href="index.html">Home</a>
+                    <div class="menu-item has-dropdown">
+                        <a href="about.html">About <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown"><a href="members.html">Members</a></div>
+                    </div>
+                    <a href="prayer-times.html">Prayer Times</a>
+                    <a class="active" href="events.html">Events</a>
+                    <a href="madrasah.html">Madrasah</a>
+                    <a href="services.html">Services</a>
+                    <a href="media.html">Media</a>
+                    <a href="get-involved.html">Get Involved</a>
+                </div>
+                <div class="actions">
+                    <a class="donate" href="get-involved.html"><i class="fa-regular fa-heart"></i> Donate Now <i class="coin fa-solid fa-moon"></i></a>
+                    <a class="search" href="#" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+                </div>
+            </nav>
+
+            <section class="page-hero">
+                <div>
+                    <span class="section-kicker"><i class="fa-regular fa-calendar-check"></i> Events & Programs</span>
+                    <h1>Gatherings that lift the heart and strengthen the community.</h1>
+                    <p>From halaqahs and family nights to Ramadan programs and youth workshops, every event is built around worship, learning, and meaningful connection.</p>
+                    <p class="arabic" style="margin-top:18px;">إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ</p>
+                    <p class="quote">"The believers are but brothers."</p>
+                    <p class="ref">(Surah Al-Hujurat 49:10)</p>
+                </div>
+                <div class="page-badge">
+                    <i class="fa-solid fa-star"></i>
+                    <strong>This Week's Highlights</strong>
+                    <span>Seerah circle, community family dinner, youth night, and the sisters' Quran reflection — all this week.</span>
+                </div>
+            </section>
+
+            <!-- Event Filters -->
+            <section class="section" style="padding-bottom:20px;">
+                <div style="text-align:center; max-width:700px; margin:0 auto 30px;">
+                    <span class="section-kicker"><i class="fa-regular fa-calendar"></i> Upcoming Events</span>
+                    <h2 style="font-family:'Playfair Display',Georgia,serif; color:var(--green); font-size:clamp(28px,3vw,44px); margin:0 0 14px;">What's Happening This Month</h2>
+                </div>
+                <div class="filter-buttons">
+                    <button class="btn-filter active" data-filter="all">All Events</button>
+                    <button class="btn-filter" data-filter="community">Community</button>
+                    <button class="btn-filter" data-filter="youth">Youth</button>
+                    <button class="btn-filter" data-filter="sisters">Sisters</button>
+                    <button class="btn-filter" data-filter="learning">Learning</button>
+                </div>
+            </section>
+
+            <!-- Events List -->
+            <section class="section event-list" style="padding-top:0; gap:20px;">
+                <article class="event-item" data-category="community">
+                    <div class="event-date"><span>Fri</span><strong>26</strong><span style="font-size:11px; color:#5b625b;">Jun</span></div>
+                    <div>
+                        <h3>Community Dinner &amp; Reminder</h3>
+                        <p style="color:#485148; margin-bottom:10px;">After Maghrib salah — a short reminder on gratitude, a shared dinner, and space for families to connect and strengthen bonds of brotherhood.</p>
+                        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; font-size:12.5px; font-weight:700; color:#5b625b;">
+                            <span><i class="fa-regular fa-clock" style="margin-right:5px; color:var(--green);"></i> After Maghrib (~8:00 PM)</span>
+                            <span><i class="fa-solid fa-location-dot" style="margin-right:5px; color:var(--green);"></i> Main Hall</span>
+                        </div>
+                        <button class="btn-register-trigger btn primary" style="margin-top:12px; border:none; cursor:pointer; height:38px; font-size:12px;" data-event-title="Community Dinner &amp; Reminder – Friday 26th June">Register Interest</button>
+                    </div>
+                </article>
+                <article class="event-item" data-category="youth">
+                    <div class="event-date"><span>Sat</span><strong>27</strong><span style="font-size:11px; color:#5b625b;">Jun</span></div>
+                    <div>
+                        <h3>Youth Night: Faith with Confidence</h3>
+                        <p style="color:#485148; margin-bottom:10px;">Open discussion on identity and faith, Quran reflections, sports, halal snacks, and practical advice for Muslim students navigating life at school and beyond.</p>
+                        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; font-size:12.5px; font-weight:700; color:#5b625b;">
+                            <span><i class="fa-regular fa-clock" style="margin-right:5px; color:var(--green);"></i> 7:30 PM – 10:00 PM</span>
+                            <span><i class="fa-solid fa-location-dot" style="margin-right:5px; color:var(--green);"></i> Youth Room</span>
+                            <span><i class="fa-solid fa-user-group" style="margin-right:5px; color:var(--green);"></i> Ages 13–24</span>
+                        </div>
+                        <button class="btn-register-trigger btn primary" style="margin-top:12px; border:none; cursor:pointer; height:38px; font-size:12px;" data-event-title="Youth Night: Faith with Confidence – Saturday 27th June">Register Interest</button>
+                    </div>
+                </article>
+                <article class="event-item" data-category="sisters">
+                    <div class="event-date"><span>Sun</span><strong>28</strong><span style="font-size:11px; color:#5b625b;">Jun</span></div>
+                    <div>
+                        <h3>Sisters' Quran Reflection Circle</h3>
+                        <p style="color:#485148; margin-bottom:10px;">A calm and uplifting gathering for sisters focused on tafsir, meaningful dua, personal reflection, and building a warm circle of sisterhood and support.</p>
+                        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; font-size:12.5px; font-weight:700; color:#5b625b;">
+                            <span><i class="fa-regular fa-clock" style="margin-right:5px; color:var(--green);"></i> After Dhuhr (~1:30 PM)</span>
+                            <span><i class="fa-solid fa-location-dot" style="margin-right:5px; color:var(--green);"></i> Sisters' Hall</span>
+                        </div>
+                        <button class="btn-register-trigger btn primary" style="margin-top:12px; border:none; cursor:pointer; height:38px; font-size:12px;" data-event-title="Sisters' Quran Reflection Circle – Sunday 28th June">Register Interest</button>
+                    </div>
+                </article>
+                <article class="event-item" data-category="learning">
+                    <div class="event-date"><span>Mon</span><strong>29</strong><span style="font-size:11px; color:#5b625b;">Jun</span></div>
+                    <div>
+                        <h3>Seerah Circle: Life of the Prophet ﷺ</h3>
+                        <p style="color:#485148; margin-bottom:10px;">Weekly lessons from the blessed life of Prophet Muhammad ﷺ — with focus on character, family, courage, and applying seerah lessons in daily life.</p>
+                        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; font-size:12.5px; font-weight:700; color:#5b625b;">
+                            <span><i class="fa-regular fa-clock" style="margin-right:5px; color:var(--green);"></i> After Isha (~9:00 PM)</span>
+                            <span><i class="fa-solid fa-location-dot" style="margin-right:5px; color:var(--green);"></i> Prayer Hall</span>
+                        </div>
+                        <button class="btn-register-trigger btn primary" style="margin-top:12px; border:none; cursor:pointer; height:38px; font-size:12px;" data-event-title="Seerah Circle – Monday 29th June">Register Interest</button>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Event Types Cards -->
+            <section class="section card-grid islamic-pattern-bg">
+                <article class="info-card">
+                    <i class="fa-solid fa-people-group"></i>
+                    <h3>Family Nights</h3>
+                    <p>Warm evenings filled with Islamic reminders, children-friendly activities, shared food, and halal community joy that brings families together in the masjid space.</p>
+                </article>
+                <article class="info-card">
+                    <i class="fa-solid fa-moon"></i>
+                    <h3>Ramadan Programs</h3>
+                    <p>Taraweeh prayers, iftar gatherings, Quran khatam, Laylatul Qadr vigil, charity drives, and a month of nights full of light, community, and worship.</p>
+                </article>
+                <article class="info-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Workshops &amp; Courses</h3>
+                    <p>Focused sessions on marriage and parenting, youth identity and purpose, practical fiqh of daily life, and spiritual self-development throughout the year.</p>
+                </article>
+            </section>
+
+            <!-- Event Registration Modal -->
+            <div class="modal" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-event-title">
+                <div class="modal-content">
+                    <span class="modal-close" id="modal-close-btn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></span>
+                    <h2 id="modal-event-title">Register for Event</h2>
+                    <p style="color:#485148; font-size:14px; margin-bottom:22px;">Let us know you're coming and we'll save your place.</p>
+                    <form id="register-form">
+                        <input type="hidden" id="register-event-name">
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" class="form-control" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email or Phone</label>
+                            <input type="text" id="reg-email" class="form-control" placeholder="Email address or phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-attendees">Number of Attendees</label>
+                            <select id="reg-attendees" class="form-control">
+                                <option>1 person</option>
+                                <option>2 people</option>
+                                <option>3 people</option>
+                                <option>4+ people (family)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Confirm Registration <i class="fa-solid fa-check" style="margin-left:8px;"></i></button>
+                    </form>
+                    <div class="alert-success" id="register-success" style="display:none; margin-top:16px;">
+                        <i class="fa-solid fa-circle-check" style="font-size:20px;"></i>
+                        <span>JazakAllahu Khairan! You're registered. We look forward to seeing you.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="site-footer">
+                <div class="footer-divider"><i class="fa-solid fa-star-and-crescent floating-icon"></i></div>
+                <div class="footer-main">
+                    <div>
+                        <a class="brand" href="index.html" style="min-width:auto; margin-bottom:15px; display:inline-block;">
+                            <img src="images/logonew.jpeg" alt="Masjid Ul Ummah logo" class="footer-logo" style="margin-bottom:0;">
+                        </a>
+                        <p style="margin-bottom:15px;">Masjid Ul Ummah is a welcoming home for worship, traditional Islamic knowledge, sincere service, and spiritual growth.</p>
+                        <div class="footer-quote-box">
+                            <h5><i class="fa-solid fa-quote-left"></i> Hadith of the Day</h5>
+                            <p class="footer-quote-text">"He who builds a mosque for Allah, Allah will build for him a house in Paradise." <span>[Bukhari &amp; Muslim]</span></p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4>Explore</h4>
+                        <a href="index.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Home</a>
+                        <a href="about.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> About Us</a>
+                        <a href="members.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Our Team</a>
+                        <a href="prayer-times.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Prayer Times</a>
+                        <a href="events.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Events Calendar</a>
+                    </div>
+                    <div>
+                        <h4>Services</h4>
+                        <a href="madrasah.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Quran Madrasah</a>
+                        <a href="services.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Nikah Ceremonies</a>
+                        <a href="services.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Faith Counselling</a>
+                        <a href="services.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Zakat Support</a>
+                        <a href="media.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Media Library</a>
+                    </div>
+                    <div>
+                        <h4>Connect</h4>
+                        <p><i class="fa-solid fa-location-dot" style="color:var(--gold); margin-right:8px;"></i> 123 Community Road</p>
+                        <p><i class="fa-solid fa-phone" style="color:var(--gold); margin-right:8px;"></i> +1 (555) 786-0000</p>
+                        <p><i class="fa-solid fa-envelope" style="color:var(--gold); margin-right:8px;"></i> info@masjidulummah.org</p>
+                        <div class="footer-newsletter">
+                            <h4>Stay Updated</h4>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Your email address" required aria-label="Newsletter email">
+                                <button type="submit">Subscribe</button>
+                            </form>
+                        </div>
+                        <div class="socials" style="margin-top:18px;">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <span>&copy; 2026 Masjid Ul Ummah. All rights reserved. Registered Charity.</span>
+                    <span>Built with sincerity, service, and salam. <i class="fa-solid fa-heart" style="color:var(--gold); font-size:10px;"></i></span>
+                </div>
+            </footer>
+        </section>
+    </div>
+    <a class="whatsapp" href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+</main>
+<script src="main.js"></script>
+</body>
+</html>

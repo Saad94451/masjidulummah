@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Accurate prayer times for Masjid Ul Ummah — Fajr, Dhuhr, Asr, Maghrib, Isha, and Jumu'ah jamaat times with a live countdown.">
+    <title>Prayer Times | Masjid Ul Ummah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+    <div class="announcement-stack" aria-label="Masjid announcements">
+        <div class="announcement-bar prayer-announcement">
+            <div class="announcement-text">
+                <div class="announcement-group">
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Namaz Timings: Fajr 5:00 AM | Dhuhr 12:45 PM | Asr 5:00 PM | Maghrib Sunset | Isha 8:30 PM | Jumu'ah 1:15 PM</span>
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Please arrive 10 minutes before jamaat and complete sunnah prayers peacefully</span>
+                </div>
+                <div class="announcement-group" aria-hidden="true">
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Namaz Timings: Fajr 5:00 AM | Dhuhr 12:45 PM | Asr 5:00 PM | Maghrib Sunset | Isha 8:30 PM | Jumu'ah 1:15 PM</span>
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Please arrive 10 minutes before jamaat and complete sunnah prayers peacefully</span>
+                </div>
+            </div>
+        </div>
+        <div class="announcement-bar eid-announcement">
+            <div class="announcement-text">
+                <div class="announcement-group">
+                    <span class="announcement-item"><i class="fa-solid fa-star-and-crescent"></i> Eid ul Azha: First Jamaat 6:30 AM | Second Jamaat 7:30 AM | Third Jamaat 8:30 AM</span>
+                    <span class="announcement-item"><i class="fa-solid fa-star-and-crescent"></i> Jumu'ah bayan begins 12:45 PM | Khutbah 1:15 PM | Please fill front rows first</span>
+                </div>
+                <div class="announcement-group" aria-hidden="true">
+                    <span class="announcement-item"><i class="fa-solid fa-star-and-crescent"></i> Eid ul Azha: First Jamaat 6:30 AM | Second Jamaat 7:30 AM | Third Jamaat 8:30 AM</span>
+                    <span class="announcement-item"><i class="fa-solid fa-star-and-crescent"></i> Jumu'ah bayan begins 12:45 PM | Khutbah 1:15 PM | Please fill front rows first</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shell">
+        <section class="site-card">
+            <nav class="nav" aria-label="Main navigation">
+                <a class="brand" href="index.html"><img src="images/logonew.jpeg" alt="Masjid Ul Ummah logo" class="brand-logo"></a>
+                <div class="menu">
+                    <a href="index.html">Home</a>
+                    <div class="menu-item has-dropdown">
+                        <a href="about.html">About <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown"><a href="members.html">Members</a></div>
+                    </div>
+                    <a class="active" href="prayer-times.html">Prayer Times</a>
+                    <a href="events.html">Events</a>
+                    <a href="madrasah.html">Madrasah</a>
+                    <a href="services.html">Services</a>
+                    <a href="media.html">Media</a>
+                    <a href="get-involved.html">Get Involved</a>
+                </div>
+                <div class="actions">
+                    <a class="donate" href="get-involved.html"><i class="fa-regular fa-heart"></i> Donate Now <i class="coin fa-solid fa-moon"></i></a>
+                    <a class="search" href="#" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+                </div>
+            </nav>
+
+            <section class="page-hero">
+                <div>
+                    <span class="section-kicker"><i class="fa-regular fa-clock"></i> Salah Schedule</span>
+                    <h1>Plan your day around the call to prayer.</h1>
+                    <p>Accurate jamaat times, Jumu'ah details, Eid updates, and reminders — so every day stays anchored in worship and remembrance of Allah.</p>
+                    <p class="arabic" style="margin-top:18px;">حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ</p>
+                    <p class="quote">"Guard strictly the prayers and the middle prayer and stand before Allah in devotion."</p>
+                    <p class="ref">(Surah Al-Baqarah 2:238)</p>
+                </div>
+                <div class="page-badge">
+                    <i class="fa-solid fa-moon"></i>
+                    <strong>Live Next Prayer</strong>
+                    <span>The countdown timer updates automatically. Dhuhr jamaat is at 12:45 PM — please join early and keep the rows complete.</span>
+                </div>
+            </section>
+
+            <!-- Live Prayer Countdown Card (matches index.html) -->
+            <section class="section islamic-pattern-bg" style="display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap;">
+                <aside class="next-card" style="min-width:250px; flex-shrink:0;">
+                    <div class="top"><i class="fa-solid fa-moon"></i></div>
+                    <p>Next Prayer</p>
+                    <h2>Dhuhr</h2>
+                    <small>Adhan in</small>
+                    <div class="time">01:24:35</div>
+                    <div class="labels">
+                        <span>Hours</span>
+                        <span>Mins</span>
+                        <span>Secs</span>
+                    </div>
+                    <div class="next-foot">
+                        <span>12:45 PM</span>
+                        <span>|</span>
+                        <span>26 Dhul Qadah 1445</span>
+                    </div>
+                </aside>
+
+                <div style="flex:1; min-width:280px;">
+                    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--green); font-size:clamp(24px,2.5vw,36px); margin:0 0 6px;">Today's Prayer Times</h3>
+                    <p class="hijri" style="margin-bottom:18px;">26 Dhul Qadah 1445 | Monday</p>
+                    <div class="timetable">
+                        <div class="time-line header">
+                            <span><i class="fa-solid fa-sun" style="margin-right:6px;"></i> Prayer</span>
+                            <span>Begins (Adhan)</span>
+                            <span>Jamaat</span>
+                        </div>
+                        <div class="time-line"><span><i class="fa-solid fa-cloud-sun"></i> Fajr</span><span>4:45 AM</span><span>5:00 AM</span></div>
+                        <div class="time-line"><span><i class="fa-solid fa-sun"></i> Sunrise</span><span>6:20 AM</span><span>—</span></div>
+                        <div class="time-line" style="background:#eaf3ee;"><span><i class="fa-regular fa-clock"></i> Dhuhr</span><span>12:30 PM</span><span>12:45 PM</span></div>
+                        <div class="time-line"><span><i class="fa-solid fa-sun"></i> Asr</span><span>4:45 PM</span><span>5:00 PM</span></div>
+                        <div class="time-line"><span><i class="fa-solid fa-cloud-sun-rain"></i> Maghrib</span><span>Sunset</span><span>Immediate</span></div>
+                        <div class="time-line"><span><i class="fa-solid fa-moon"></i> Isha</span><span>8:15 PM</span><span>8:30 PM</span></div>
+                        <div class="time-line" style="background:#fdfaf2; border-top:2px solid var(--gold);"><span><i class="fa-solid fa-mosque"></i> Jumu'ah</span><span>Bayan 12:45 PM</span><span>Khutbah 1:15 PM</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Adab of Salah & Guidelines -->
+            <section class="section card-grid">
+                <article class="info-card">
+                    <i class="fa-solid fa-person-praying"></i>
+                    <h3>Adab of Salah</h3>
+                    <p>Come with wudu complete. Silence your phone before entering. Fill the first rows first, and complete your sunnah prayers before or after jamaat with calm and dhikr.</p>
+                </article>
+                <article class="info-card">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <h3>Monthly Timetable</h3>
+                    <p>Printed timetables are available in the entrance lobby every month. Digital updates for seasonal time changes are announced via the masjid WhatsApp group and noticeboard.</p>
+                </article>
+                <article class="info-card">
+                    <i class="fa-solid fa-star-and-crescent"></i>
+                    <h3>Ramadan &amp; Eid</h3>
+                    <p>Special taraweeh, suhoor reminders, iftar times, Quran khatam events, Laylatul Qadr programs, and Eid jamaat details — all announced in advance with printed schedules.</p>
+                </article>
+            </section>
+
+            <!-- Jumu'ah Guide -->
+            <section class="section split-section islamic-pattern-bg">
+                <div class="deep-card">
+                    <span><i class="fa-solid fa-mosque" style="margin-right:8px;"></i> Every Friday</span>
+                    <h2>Jumu'ah at Masjid Ul Ummah</h2>
+                    <p>A time for community, remembrance, and renewal. The bayan (pre-sermon reminder) begins at 12:45 PM and the formal Khutbah begins at 1:15 PM.</p>
+                    <a href="events.html">See All Events <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="section-copy">
+                    <span class="section-kicker"><i class="fa-solid fa-list-check"></i> Jumu'ah Guidelines</span>
+                    <h2>Making the most of the blessed Friday.</h2>
+                    <p>The Prophet ﷺ said: <em>"The best day on which the sun has risen is Friday."</em> Come early, make ghusl, recite Surah Al-Kahf, send salawat abundantly, and make dua in the blessed last hour of Friday.</p>
+                    <ul style="margin-top:18px; padding-left:20px; color:#485148; font-size:15px; line-height:2;">
+                        <li>Arrive before 12:30 PM to secure your place</li>
+                        <li>Maintain silence once the Khateeb begins</li>
+                        <li>Fill the front rows first</li>
+                        <li>Children are welcome — a designated area is available</li>
+                        <li>Sisters' hall is open from 12:15 PM</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="site-footer">
+                <div class="footer-divider"><i class="fa-solid fa-star-and-crescent floating-icon"></i></div>
+                <div class="footer-main">
+                    <div>
+                        <a class="brand" href="index.html" style="min-width:auto; margin-bottom:15px; display:inline-block;">
+                            <img src="images/logonew.jpeg" alt="Masjid Ul Ummah logo" class="footer-logo" style="margin-bottom:0;">
+                        </a>
+                        <p style="margin-bottom:15px;">Masjid Ul Ummah is a welcoming home for worship, traditional Islamic knowledge, sincere service, and spiritual growth.</p>
+                        <div class="footer-quote-box">
+                            <h5><i class="fa-solid fa-quote-left"></i> Hadith of the Day</h5>
+                            <p class="footer-quote-text">"He who builds a mosque for Allah, Allah will build for him a house in Paradise." <span>[Bukhari &amp; Muslim]</span></p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4>Explore</h4>
+                        <a href="index.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Home</a>
+                        <a href="about.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> About Us</a>
+                        <a href="members.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Our Team</a>
+                        <a href="prayer-times.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Prayer Times</a>
+                        <a href="events.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Events Calendar</a>
+                    </div>
+                    <div>
+                        <h4>Services</h4>
+                        <a href="madrasah.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Quran Madrasah</a>
+                        <a href="services.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Nikah Ceremonies</a>
+                        <a href="services.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Faith Counselling</a>
+                        <a href="services.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Zakat Support</a>
+                        <a href="media.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Media Library</a>
+                    </div>
+                    <div>
+                        <h4>Connect</h4>
+                        <p><i class="fa-solid fa-location-dot" style="color:var(--gold); margin-right:8px;"></i> 123 Community Road</p>
+                        <p><i class="fa-solid fa-phone" style="color:var(--gold); margin-right:8px;"></i> +1 (555) 786-0000</p>
+                        <p><i class="fa-solid fa-envelope" style="color:var(--gold); margin-right:8px;"></i> info@masjidulummah.org</p>
+                        <div class="footer-newsletter">
+                            <h4>Stay Updated</h4>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Your email address" required aria-label="Newsletter email">
+                                <button type="submit">Subscribe</button>
+                            </form>
+                        </div>
+                        <div class="socials" style="margin-top:18px;">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <span>&copy; 2026 Masjid Ul Ummah. All rights reserved. Registered Charity.</span>
+                    <span>Built with sincerity, service, and salam. <i class="fa-solid fa-heart" style="color:var(--gold); font-size:10px;"></i></span>
+                </div>
+            </footer>
+        </section>
+    </div>
+    <a class="whatsapp" href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
