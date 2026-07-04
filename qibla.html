@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find the Qibla direction in real-time using your device's compass. Accurate Qibla finder for Muslims at Masjid Ul Ummah.">
+    <title>Qibla Direction | Masjid Ul Ummah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── QIBLA PAGE SPECIFIC STYLES ─── */
+        .qibla-page-hero {
+            background: linear-gradient(135deg, #003f2c 0%, #00543a 50%, #006a4a 100%);
+            padding: 65px 32px 85px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .qibla-page-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(219,169,79,0.15), transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(219,169,79,0.12), transparent 40%);
+            pointer-events: none;
+        }
+        .qibla-page-hero .section-kicker {
+            color: var(--gold);
+            background: rgba(217,169,79,0.15);
+            border: 1px solid rgba(217,169,79,0.4);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .qibla-page-hero h1 {
+            color: #fff;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(36px, 5vw, 60px);
+            margin: 0 0 16px;
+            line-height: 1.1;
+        }
+        .qibla-page-hero p {
+            color: rgba(255,255,255,0.85);
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 580px;
+            margin: 0 auto 12px;
+        }
+        .qibla-page-hero .arabic {
+            font-family: Amiri, Georgia, serif;
+            font-size: 28px;
+            color: var(--gold);
+            margin: 20px auto 10px;
+            direction: rtl;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        .qibla-page-hero .quote {
+            font-size: 13.5px;
+            color: rgba(255,255,255,0.7);
+            font-style: italic;
+        }
+
+        /* ─── MAIN QIBLA SECTION ─── */
+        .qibla-main-section {
+            padding: 80px 32px;
+            background: var(--paper);
+        }
+        .qibla-layout {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* ─── COMPASS AREA ─── */
+        .compass-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        /* The container holding the compass */
+        .compass-wrapper {
+            position: relative;
+            width: 360px;
+            height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Outer Glow and Ring styling */
+        .compass-outer-glow {
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 169, 79, 0.25) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+        .compass-outer-glow.active {
+            opacity: 1;
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        .compass-ring {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a332a 0%, #003f2c 50%, #1a332a 100%);
+            border: 4px solid var(--gold);
+            box-shadow:
+                0 15px 35px rgba(0, 63, 44, 0.2),
+                inset 0 4px 10px rgba(255,255,255,0.1),
+                inset 0 -4px 10px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .compass-ring.active {
+            border-color: #ffd27f;
+            box-shadow:
+                0 0 25px rgba(217, 169, 79, 0.6),
+                0 15px 40px rgba(0, 63, 44, 0.3),
+                inset 0 4px 10px rgba(255,255,255,0.2);
+        }
+
+        .compass-face {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1c7c54 0%, #146442 100%);
+            box-shadow: inset 0 6px 15px rgba(0,0,0,0.5);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Compass Card (rotates relative to North) */
+        .compass-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.2s cubic-bezier(0.1, 0.3, 0.2, 1);
+            transform: rotate(0deg);
+        }
+
+        /* Cardinal direction labels */
+        .compass-label {
+            position: absolute;
+            font-weight: 800;
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1;
+            letter-spacing: 0.5px;
+        }
+        .compass-label.north { top: 18px; left: 50%; transform: translateX(-50%); color: #ff4d4d; font-weight: 900; }
+        .compass-label.south { bottom: 18px; left: 50%; transform: translateX(-50%); }
+        .compass-label.east  { right: 18px; top: 50%; transform: translateY(-50%); }
+        .compass-label.west  { left: 18px; top: 50%; transform: translateY(-50%); }
+
+        /* Compass Dial Lines */
+        .compass-ticks {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(255, 255, 255, 0.12) 0deg 1deg,
+                transparent 1deg 30deg
+            );
+        }
+
+        /* Mecca Dial Indicator (moves on the dial) */
+        .mecca-dial-indicator {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform: rotate(0deg);
+        }
+
+        /* Fixed Center 3D Kaaba emblem with Gold/Cream border backdrop */
+        .center-emblem {
+            position: absolute;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #fbf9f4 100%);
+            border: 3px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 8;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .center-emblem svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* Heading target indicator (fixed at top of outer ring) */
+        .heading-indicator {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 15px solid var(--gold);
+            z-index: 9;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .heading-indicator.active {
+            border-top-color: #ffd27f;
+            animation: pulse-arrow 1s infinite alternate;
+        }
+
+        /* Animations */
+        @keyframes pulse-glow {
+            from { transform: scale(0.98); opacity: 0.7; }
+            to { transform: scale(1.03); opacity: 1; }
+        }
+        @keyframes pulse-arrow {
+            from { transform: translate(-50%, 0); }
+            to { transform: translate(-50%, -4px); }
+        }
+
+        /* Simulator Slider for Desktop testing */
+        .desktop-simulator {
+            width: 100%;
+            background: rgba(0,63,44,0.05);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 15px;
+            display: none; /* Hidden by default, only shown on desktop */
+        }
+        .desktop-simulator p {
+            margin: 0 0 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--green);
+        }
+        .simulator-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            outline: none;
+            accent-color: var(--green);
+        }
+
+        /* Calibration Prompt Overlay for Mobile/Safari */
+        .calibration-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: rgba(20, 100, 66, 0.96);
+            border-radius: 50%;
+            z-index: 15;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+        .calibration-overlay p {
+            font-size: 14px;
+            margin: 12px 0 0 0;
+            font-weight: 700;
+            color: #ffd27f;
+        }
+        .calibration-overlay i {
+            font-size: 38px;
+            animation: spin-compass 2.5s infinite linear;
+        }
+        @keyframes spin-compass {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ─── INFO PANEL ─── */
+        .qibla-info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .qibla-info-panel .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--green);
+            background: rgba(0,63,44,0.07);
+            padding: 7px 15px;
+            border-radius: 20px;
+            width: fit-content;
+        }
+        .qibla-info-panel h2 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(30px, 3.5vw, 44px);
+            color: var(--green);
+            margin: 0 0 12px;
+            line-height: 1.15;
+        }
+        .qibla-info-panel p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Status Card */
+        .qibla-status-card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(67,54,35,0.06);
+        }
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .status-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .status-row:first-child { padding-top: 0; }
+        .status-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--cream);
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            color: var(--green);
+            flex-shrink: 0;
+        }
+        .status-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .status-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+        .status-value.green { color: var(--green-2); }
+        .status-value.gold { color: var(--gold); }
+
+        /* Calibration Button (Mobile only if sensor needs recalibration) */
+        .qibla-permission-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 28px;
+            font-family: Manrope, Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 24px rgba(0,63,44,0.2);
+            width: 100%;
+            display: none; /* Hidden unless iOS sensor permission is needed */
+        }
+        .qibla-permission-btn:hover {
+            background: #00543a;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(0,63,44,0.28);
+        }
+        .qibla-permission-btn i { font-size: 18px; }
+
+        /* Accuracy indicator */
+        .accuracy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(0,63,44,0.08);
+            color: var(--green);
+        }
+        .accuracy-badge.warning { background: rgba(217,169,79,0.12); color: #a07828; }
+        .accuracy-badge.error { background: rgba(200,50,50,0.08); color: #b03030; }
+        .accuracy-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--green-2);
+            animation: pulse-dot 1.5s infinite;
+        }
+        .accuracy-dot.warning { background: var(--gold); }
+        .accuracy-dot.error { background: #c0392b; animation: none; }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.75); }
+        }
+
+        /* Instruction cards */
+        .qibla-instructions {
+            padding: 60px 32px;
+            background: #faf8f3;
+        }
+        .instructions-grid {
+            max-width: 900px;
+            margin: 40px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .instruction-card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .instruction-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(67,54,35,0.08);
+        }
+        .instruction-number {
+            width: 44px;
+            height: 44px;
+            background: var(--green);
+            color: white;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            font-weight: 900;
+            margin: 0 auto 16px;
+            box-shadow: 0 6px 16px rgba(0,63,44,0.2);
+        }
+        .instruction-card h4 {
+            margin: 0 0 8px;
+            font-size: 17px;
+            color: var(--green);
+        }
+        .instruction-card p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* Mecca info strip */
+        .mecca-strip {
+            background: linear-gradient(135deg, #003f2c, #00543a);
+            padding: 40px 32px;
+            text-align: center;
+            color: white;
+        }
+        .mecca-strip h3 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 26px;
+            margin: 12px 0 8px;
+            color: white;
+        }
+        .mecca-strip p { color: rgba(255,255,255,0.75); font-size: 14px; margin: 0; }
+        .mecca-strip i { font-size: 40px; color: var(--gold); }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .qibla-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .qibla-info-panel {
+                align-items: center;
+            }
+            .qibla-info-panel h2,
+            .qibla-info-panel p { text-align: center; }
+            .status-row { justify-content: flex-start; }
+            .instructions-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .compass-wrapper { width: 300px; height: 300px; }
+            .compass-ring { width: 280px; height: 280px; }
+            .compass-face { width: 244px; height: 244px; }
+            .qibla-main-section { padding: 50px 20px; }
+        }
+    </style>
+</head>
+<body>
+<main class="page">
+    <!-- Announcement Bars -->
+    <div class="announcement-stack" aria-label="Masjid announcements">
+        <div class="announcement-bar prayer-announcement">
+            <div class="announcement-text">
+                <div class="announcement-group">
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Namaz Timings: Fajr 5:00 AM | Dhuhr 12:45 PM | Asr 5:00 PM | Maghrib Sunset | Isha 8:30 PM | Jumu'ah 1:15 PM</span>
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Namaz Timings: Fajr 5:00 AM | Dhuhr 12:45 PM | Asr 5:00 PM | Maghrib Sunset | Isha 8:30 PM | Jumu'ah 1:15 PM</span>
+                </div>
+                <div class="announcement-group" aria-hidden="true">
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Namaz Timings: Fajr 5:00 AM | Dhuhr 12:45 PM | Asr 5:00 PM | Maghrib Sunset | Isha 8:30 PM | Jumu'ah 1:15 PM</span>
+                    <span class="announcement-item"><i class="fa-solid fa-mosque"></i> Namaz Timings: Fajr 5:00 AM | Dhuhr 12:45 PM | Asr 5:00 PM | Maghrib Sunset | Isha 8:30 PM | Jumu'ah 1:15 PM</span>
+                </div>
+            </div>
+        </div>
+        <div class="announcement-bar eid-announcement">
+            <div class="announcement-text">
+                <div class="announcement-group">
+                    <span class="announcement-item"><i class="fa-solid fa-star-and-crescent"></i> Face the Qibla — the direction of Al-Ka'bah in Makkah Al-Mukarramah</span>
+                    <span class="announcement-item"><i class="fa-solid fa-kaaba"></i> Allow location & compass access for real-time Qibla direction</span>
+                </div>
+                <div class="announcement-group" aria-hidden="true">
+                    <span class="announcement-item"><i class="fa-solid fa-star-and-crescent"></i> Face the Qibla — the direction of Al-Ka'bah in Makkah Al-Mukarramah</span>
+                    <span class="announcement-item"><i class="fa-solid fa-kaaba"></i> Allow location & compass access for real-time Qibla direction</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shell">
+        <section class="site-card">
+            <!-- Navigation -->
+            <nav class="nav" aria-label="Main navigation">
+                <a class="brand" href="index.html">
+                    <img src="images/logonew.jpeg" alt="Masjid Ul Ummah logo" class="brand-logo">
+                </a>
+                <div class="menu">
+                    <a href="index.html">Home</a>
+                    <div class="menu-item has-dropdown">
+                        <a href="about.html">About <i class="fa-solid fa-angle-down"></i></a>
+                        <div class="dropdown"><a href="members.html">Members</a></div>
+                    </div>
+                    <a href="prayer-times.html">Prayer Times</a>
+                    <a href="events.html">Events</a>
+                    <a href="madrasah.html">AlUmmah Islamic Education</a>
+                    <a href="services.html">Services</a>
+                    <a href="media.html">Media</a>
+                    <a href="get-involved.html">Get Involved</a>
+                </div>
+                <div class="actions">
+                    <a class="donate" href="get-involved.html"><i class="fa-regular fa-heart"></i> Donate Now <i class="coin fa-solid fa-moon"></i></a>
+                </div>
+                <!-- Hamburger icon for mobile view -->
+                <button class="hamburger-btn" id="masjidHamburger" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </nav>
+
+            <!-- Mobile Sidebar Overlay -->
+            <div class="masjid-sidebar-overlay" id="masjidOverlay"></div>
+
+            <!-- Mobile Sidebar Panel -->
+            <aside class="masjid-sidebar" id="masjidSidebar">
+                <div class="sidebar-header">
+                    <button class="sidebar-close-btn" id="masjidSidebarClose" aria-label="Close menu">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="sidebar-content">
+                    <ul class="sidebar-links">
+                        <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                        <li class="has-submenu">
+                            <a href="#" class="submenu-toggle"><span><i class="fa-solid fa-circle-info"></i> About</span> <i class="fa-solid fa-chevron-down chevron"></i></a>
+                            <ul class="submenu">
+                                <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                                <li><a href="members.html"><i class="fa-solid fa-chevron-right"></i> Members</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="prayer-times.html"><i class="fa-solid fa-clock"></i> Prayer Times</a></li>
+                        <li><a href="events.html"><i class="fa-solid fa-calendar-days"></i> Events</a></li>
+                        <li><a href="madrasah.html"><i class="fa-solid fa-book-quran"></i> AlUmmah Education</a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-hand-holding-heart"></i> Services</a></li>
+                        <li><a href="media.html"><i class="fa-solid fa-photo-film"></i> Media</a></li>
+                        <li><a href="get-involved.html"><i class="fa-solid fa-circle-question"></i> Get Involved</a></li>
+                        <li class="cta-li">
+                            <a class="sidebar-donate-btn" href="get-involved.html">
+                                <i class="fa-solid fa-heart"></i> Donate Now
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Page Hero -->
+            <section class="qibla-page-hero">
+                <span class="section-kicker"><i class="fa-solid fa-kaaba"></i> Qibla Direction Finder</span>
+                <h1>Find the Direction<br>of Al-Ka'bah</h1>
+                <p>Use your device's live compass to find the exact Qibla direction from your current location — updated in real time as you turn.</p>
+                <p class="arabic">وَمِنْ حَيْثُ خَرَجْتَ فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ</p>
+                <p class="quote">"Wherever you go out from, turn your face toward Al-Masjid Al-Haram." — (Al-Baqarah 2:149)</p>
+            </section>
+
+            <!-- Main Qibla Section -->
+            <section class="qibla-main-section">
+                <div class="qibla-layout">
+
+                    <!-- COMPASS -->
+                    <div class="compass-area">
+                        <div class="compass-wrapper">
+                            <!-- Alignment background glow -->
+                            <div class="compass-outer-glow" id="compassGlow"></div>
+                            
+                            <div class="compass-ring" id="compassRing">
+                                <div class="compass-face">
+                                    
+                                    <!-- Rotating Dial Card -->
+                                    <div class="compass-card" id="compassCard">
+                                        <div class="compass-ticks"></div>
+                                        <span class="compass-label north">N</span>
+                                        <span class="compass-label south">S</span>
+                                        <span class="compass-label east">E</span>
+                                        <span class="compass-label west">W</span>
+
+                                        <!-- Mecca Indicator line and arrowhead on the card (Shorter line and tighter arrowhead) -->
+                                        <div class="mecca-dial-indicator" id="meccaIndicator">
+                                            <svg viewBox="0 0 300 300" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+                                                <!-- Shorter golden line starting at center (150,150) and ending at (150,60) -->
+                                                <line x1="150" y1="150" x2="150" y2="60" stroke="#d9a94f" stroke-width="3" stroke-linecap="round" />
+                                                <!-- Golden navigation arrowhead drawn closer, starting at base (y=60) up to tip (y=36) -->
+                                                <polygon points="150,36 138,60 150,54 162,60" fill="#d9a94f" />
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- Fixed Center 3D Kaaba emblem with Gold/Cream border backdrop -->
+                                    <div class="center-emblem">
+                                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <!-- Kaaba Body -->
+                                            <path d="M32 46L10 35V17L32 28V46Z" fill="#2d302e"/> <!-- Left Face (Charcoal) -->
+                                            <path d="M32 46L54 35V17L32 28V46Z" fill="#141715"/> <!-- Right Face (Black) -->
+                                            <path d="M32 28L10 17L32 6L54 17L32 28Z" fill="#434744"/>  <!-- Top Roof (Gray) -->
+                                            <!-- Gold Kiswah Trim -->
+                                            <path d="M10 22L32 33V35L10 24V22Z" fill="#d9a94f"/>
+                                            <path d="M32 33L54 22V24L32 35V33Z" fill="#d9a94f"/>
+                                            <!-- Gold Kaaba Door -->
+                                            <path d="M38 37V29L45 25.5V33.5L38 37Z" fill="#d9a94f"/>
+                                        </svg>
+                                    </div>
+
+                                    <!-- Calibration Overlay (tap to calibrate on iOS Safari) -->
+                                    <div class="calibration-overlay" id="calibrationOverlay" onclick="requestIOSCompassPermission()">
+                                        <i class="fa-solid fa-compass"></i>
+                                        <p>Tap Screen to calibrate compass</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                            
+                            <!-- Static alignment arrow pointing straight ahead -->
+                            <div class="heading-indicator" id="headingIndicator"></div>
+                        </div>
+
+                        <!-- Active State Badge -->
+                        <div id="accuracyBadge" class="accuracy-badge warning">
+                            <span class="accuracy-dot warning" id="accuracyDot"></span>
+                            <span id="accuracyText">Locating device...</span>
+                        </div>
+
+
+                    </div>
+
+                    <!-- INFO PANEL -->
+                    <div class="qibla-info-panel">
+                        <span class="section-kicker"><i class="fa-solid fa-location-crosshairs"></i> Live Qibla Finder</span>
+                        <div>
+                            <h2>Align the Arrow with the Top Indicator</h2>
+                            <p>To find the Qibla, slowly turn your device until the <strong style="color:var(--gold)">golden arrowhead pointer</strong> aligns directly with the <strong style="color:var(--gold)">gold arrow indicator</strong> at the very top. The screen will glow when you are aligned correctly.</p>
+                        </div>
+
+                        <!-- Status card -->
+                        <div class="qibla-status-card">
+                            <div class="status-row">
+                                <div class="status-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <div class="status-label">Your Location</div>
+                                    <div class="status-value" id="statusLocation">Detecting...</div>
+                                </div>
+                            </div>
+                            <div class="status-row">
+                                <div class="status-icon"><i class="fa-solid fa-route"></i></div>
+                                <div>
+                                    <div class="status-label">Distance to Mecca</div>
+                                    <div class="status-value green" id="statusDistance">Calculating...</div>
+                                </div>
+                            </div>
+                            <div class="status-row">
+                                <div class="status-icon"><i class="fa-solid fa-compass"></i></div>
+                                <div>
+                                    <div class="status-label">Qibla Direction (Bearing)</div>
+                                    <div class="status-value gold" id="statusBearing">— ° (from North)</div>
+                                </div>
+                            </div>
+                            <div class="status-row">
+                                <div class="status-icon"><i class="fa-solid fa-rotate"></i></div>
+                                <div>
+                                    <div class="status-label">Your Heading</div>
+                                    <div class="status-value" id="statusHeading">0°</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sensor calibrator button (fallback if needed) -->
+                        <button class="qibla-permission-btn" id="startCompassBtn" onclick="requestIOSCompassPermission()">
+                            <i class="fa-solid fa-compass"></i> Calibrate Compass
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Use -->
+            <section class="qibla-instructions">
+                <div class="text-center-wrapper">
+                    <span class="section-kicker"><i class="fa-solid fa-circle-info"></i> HOW TO USE</span>
+                    <h2>Three Simple Steps to Find Your Qibla</h2>
+                </div>
+                <div class="instructions-grid">
+                    <div class="instruction-card">
+                        <div class="instruction-number">1</div>
+                        <h4>Allow Permissions</h4>
+                        <p>Allow browser location prompts. If using iOS Safari, tap the compass dial overlay to grant orientation sensor access.</p>
+                    </div>
+                    <div class="instruction-card">
+                        <div class="instruction-number">2</div>
+                        <h4>Watch the Dial Rotate</h4>
+                        <p>Turn your device in any direction. The compass dial will automatically rotate to stay aligned with absolute North.</p>
+                    </div>
+                    <div class="instruction-card">
+                        <div class="instruction-number">3</div>
+                        <h4>Face the Kaaba</h4>
+                        <p>Slowly turn until the golden arrowhead points straight up, aligning with the target indicator. The ring will glow gold to confirm alignment.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mecca Strip -->
+            <div class="mecca-strip">
+                <i class="fa-solid fa-kaaba"></i>
+                <h3>Al-Ka'bah Al-Musharrafah</h3>
+                <p>Makkah Al-Mukarramah, Saudi Arabia &nbsp;•&nbsp; 21.4225° N, 39.8262° E</p>
+            </div>
+
+            <!-- Footer -->
+            <footer class="site-footer">
+                <div class="footer-divider">
+                    <i class="fa-solid fa-star-and-crescent floating-icon"></i>
+                </div>
+                <div class="footer-main">
+                    <div>
+                        <a class="brand" href="index.html" style="min-width:auto; margin-bottom:15px; display:inline-block;">
+                            <img src="images/logonew.jpeg" alt="Masjid Ul Ummah logo" class="footer-logo" style="margin-bottom:0;">
+                        </a>
+                        <p style="margin-bottom:15px;">Masjid Ul Ummah is a welcoming home for worship, traditional Islamic knowledge, sincere service, and spiritual growth.</p>
+                        <div class="footer-quote-box">
+                            <h5><i class="fa-solid fa-quote-left"></i> Hadith of the Day</h5>
+                            <p class="footer-quote-text">"He who builds a mosque for Allah, Allah will build for him a house in Paradise." <span>[Bukhari &amp; Muslim]</span></p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4>Explore</h4>
+                        <a href="index.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Home</a>
+                        <a href="about.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> About Us</a>
+                        <a href="members.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Our Team</a>
+                        <a href="prayer-times.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Prayer Times</a>
+                        <a href="events.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Events Calendar</a>
+                    </div>
+                    <div>
+                        <h4>Services</h4>
+                        <a href="madrasah.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Quran Madrasah</a>
+                        <a href="services.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Nikah Ceremonies</a>
+                        <a href="services.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Faith Counselling</a>
+                        <a href="services.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Zakat Support</a>
+                        <a href="qibla.html"><i class="fa-solid fa-angle-right" style="font-size:10px; margin-right:6px; color:var(--gold);"></i> Qibla Direction</a>
+                    </div>
+                    <div>
+                        <h4>Connect</h4>
+                        <p><i class="fa-solid fa-location-dot" style="color:var(--gold); margin-right:8px;"></i> 123 Community Road</p>
+                        <p><i class="fa-solid fa-phone" style="color:var(--gold); margin-right:8px;"></i> +1 (555) 786-0000</p>
+                        <p><i class="fa-solid fa-envelope" style="color:var(--gold); margin-right:8px;"></i> info@masjidulummah.org</p>
+                        <div class="footer-newsletter">
+                            <h4>Stay Updated</h4>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Your email address" required aria-label="Newsletter email">
+                                <button type="submit">Subscribe</button>
+                            </form>
+                        </div>
+                        <div class="socials" style="margin-top:18px;">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <span>&copy; 2026 Masjid Ul Ummah. All rights reserved. Registered Charity.</span>
+                    <span>Built with sincerity, service, and salam. <i class="fa-solid fa-heart" style="color:var(--gold); font-size:10px;"></i></span>
+                </div>
+            </footer>
+        </section>
+    </div>
+</main>
+
+<script src="main.js"></script>
+<script>
+// ─── QIBLA FINDER ENGINE ───────────────────────────────────────────────────
+const MECCA_LAT = 21.4225;
+const MECCA_LNG = 39.8262;
+
+let userLat = null;
+let userLng = null;
+let qiblaBearing = null;   // degrees from absolute North (clockwise)
+let deviceHeading = 0;     // current heading (degrees clockwise from North)
+let hasReceivedOrientation = false;
+
+// Calculate bearing to Mecca using Great Circle formula
+function calcQiblaBearing(lat1, lng1) {
+    const toRad = d => d * Math.PI / 180;
+    const toDeg = r => r * 180 / Math.PI;
+    const dLng = toRad(MECCA_LNG - lng1);
+    const lat1R = toRad(lat1);
+    const lat2R = toRad(MECCA_LAT);
+    const x = Math.sin(dLng) * Math.cos(lat2R);
+    const y = Math.cos(lat1R) * Math.sin(lat2R) - Math.sin(lat1R) * Math.cos(lat2R) * Math.cos(dLng);
+    const bearing = (toDeg(Math.atan2(x, y)) + 360) % 360;
+    return Math.round(bearing);
+}
+
+// Calculate distance to Mecca in km
+function calcDistance(lat1, lon1) {
+    const R = 6371; // earth radius
+    const dLat = (MECCA_LAT - lat1) * Math.PI / 180;
+    const dLon = (MECCA_LNG - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(MECCA_LAT * Math.PI / 180) *
+              Math.sin(dLon/2) * Math.sin(dLon/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return Math.round(R * c);
+}
+
+// Automatically initialize on load
+window.addEventListener('DOMContentLoaded', () => {
+    // Automatically request location on load
+    autoRequestLocation();
+});
+
+function autoRequestLocation() {
+    const badge = document.getElementById('accuracyBadge');
+    const dot = document.getElementById('accuracyDot');
+    const text = document.getElementById('accuracyText');
+    
+    text.textContent = 'Locating device...';
+
+    if (!navigator.geolocation) {
+        showError('Geolocation is not supported by this browser.');
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        (position) => {
+            userLat = position.coords.latitude;
+            userLng = position.coords.longitude;
+            
+            qiblaBearing = calcQiblaBearing(userLat, userLng);
+            const dist = calcDistance(userLat, userLng);
+
+            // Update UI location stats
+            document.getElementById('statusLocation').textContent =
+                userLat.toFixed(4) + '° N, ' + userLng.toFixed(4) + '° E';
+            document.getElementById('statusBearing').textContent = qiblaBearing + '°';
+            document.getElementById('statusDistance').textContent = dist.toLocaleString() + ' km';
+
+            // Point Kaaba indicator on the card relative to card dial North
+            document.getElementById('meccaIndicator').style.transform = `rotate(${qiblaBearing}deg)`;
+
+            // Try starting compass automatically
+            startCompassAutomatic();
+        },
+        (err) => {
+            // Default Fallback coordinates (London) if user denies geolocation
+            userLat = 51.5074;
+            userLng = -0.1278;
+            qiblaBearing = calcQiblaBearing(userLat, userLng);
+            const dist = calcDistance(userLat, userLng);
+            
+            document.getElementById('statusLocation').textContent = 'Default Location (London)';
+            document.getElementById('statusBearing').textContent = qiblaBearing + '°';
+            document.getElementById('statusDistance').textContent = dist.toLocaleString() + ' km';
+            document.getElementById('meccaIndicator').style.transform = `rotate(${qiblaBearing}deg)`;
+            
+            // Try starting compass automatically
+            startCompassAutomatic();
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+    );
+}
+
+function startCompassAutomatic() {
+    const badge = document.getElementById('accuracyBadge');
+    const dot = document.getElementById('accuracyDot');
+    const text = document.getElementById('accuracyText');
+
+    dot.className = 'accuracy-dot';
+    badge.className = 'accuracy-badge';
+    text.textContent = 'Compass active';
+
+    // Hook listeners directly
+    if ('ondeviceorientationabsolute' in window) {
+        window.addEventListener('deviceorientationabsolute', handleOrientation, true);
+    } else {
+        window.addEventListener('deviceorientation', handleOrientation, true);
+    }
+
+    // Check if browser requires user gesture permission for device orientation (iOS 13+)
+    setTimeout(() => {
+        if (!hasReceivedOrientation && typeof DeviceOrientationEvent !== 'undefined' &&
+            typeof DeviceOrientationEvent.requestPermission === 'function') {
+            
+            // Show overlay calibration request
+            document.getElementById('calibrationOverlay').style.display = 'flex';
+            document.getElementById('startCompassBtn').style.display = 'inline-flex';
+            
+            dot.className = 'accuracy-dot warning';
+            badge.className = 'accuracy-badge warning';
+            text.textContent = 'Tap screen to activate orientation';
+        }
+    }, 1200);
+}
+
+function requestIOSCompassPermission() {
+    if (typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission()
+            .then(response => {
+                if (response === 'granted') {
+                    // Hide overlays and start listening
+                    document.getElementById('calibrationOverlay').style.display = 'none';
+                    document.getElementById('startCompassBtn').style.display = 'none';
+                    
+                    document.getElementById('accuracyDot').className = 'accuracy-dot';
+                    document.getElementById('accuracyBadge').className = 'accuracy-badge';
+                    document.getElementById('accuracyText').textContent = 'Live Compass Active';
+                    
+                    window.addEventListener('deviceorientation', handleOrientation, true);
+                } else {
+                    alert('Sensor access denied. Please use the simulator or check your browser settings.');
+                }
+            })
+            .catch((err) => {
+                alert('Permission error. Please verify you are using HTTPS and try again.');
+            });
+    }
+}
+
+function handleOrientation(event) {
+    let heading = null;
+    hasReceivedOrientation = true;
+
+    // Remove overlays if they were showing
+    document.getElementById('calibrationOverlay').style.display = 'none';
+    document.getElementById('startCompassBtn').style.display = 'none';
+
+    if (event.webkitCompassHeading !== undefined && event.webkitCompassHeading !== null) {
+        heading = event.webkitCompassHeading;
+    } else if (event.absolute && event.alpha !== null) {
+        heading = (360 - event.alpha) % 360;
+    } else if (event.alpha !== null) {
+        heading = (360 - event.alpha) % 360;
+    }
+
+    if (heading !== null) {
+        deviceHeading = Math.round(heading);
+        document.getElementById('statusHeading').textContent = deviceHeading + '°';
+        updateCompassDisplay(deviceHeading);
+    }
+}
+
+// Update rotation display
+function updateCompassDisplay(heading) {
+    // The compass card (representing absolute North direction) rotates counter-clockwise opposite to heading
+    const compassCard = document.getElementById('compassCard');
+    compassCard.style.transform = `rotate(${-heading}deg)`;
+
+    // Check alignment
+    if (qiblaBearing !== null) {
+        const diff = Math.abs((heading - qiblaBearing + 360) % 360);
+        const isAligned = diff <= 5 || diff >= 355;
+
+        const glow = document.getElementById('compassGlow');
+        const ring = document.getElementById('compassRing');
+        const arrow = document.getElementById('headingIndicator');
+
+        if (isAligned) {
+            glow.classList.add('active');
+            ring.classList.add('active');
+            arrow.classList.add('active');
+            document.getElementById('accuracyDot').className = 'accuracy-dot';
+            document.getElementById('accuracyText').innerHTML = '<strong>Aligned! You are facing Qibla</strong>';
+        } else {
+            glow.classList.remove('active');
+            ring.classList.remove('active');
+            arrow.classList.remove('active');
+            document.getElementById('accuracyDot').className = 'accuracy-dot warning';
+            document.getElementById('accuracyText').textContent = 'Turn device to align gold arrow';
+        }
+    }
+}
+
+function showError(msg) {
+    const badge = document.getElementById('accuracyBadge');
+    const dot = document.getElementById('accuracyDot');
+    const text = document.getElementById('accuracyText');
+    
+    dot.className = 'accuracy-dot error';
+    badge.className = 'accuracy-badge error';
+    text.textContent = msg;
+}
+
+
+</script>
+</body>
+</html>

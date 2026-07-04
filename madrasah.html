@@ -40,25 +40,71 @@
     <div class="shell">
         <section class="site-card">
             <nav class="nav" aria-label="Main navigation">
-                <a class="brand" href="index.html"><img src="images/logonew.jpeg" alt="Masjid Ul Ummah logo" class="brand-logo"></a>
+                <a class="brand" href="index.html">
+                    <img src="images/logonew.jpeg" alt="Masjid Ul Ummah logo" class="brand-logo">
+                </a>
+
                 <div class="menu">
                     <a href="index.html">Home</a>
                     <div class="menu-item has-dropdown">
                         <a href="about.html">About <i class="fa-solid fa-angle-down"></i></a>
-                        <div class="dropdown"><a href="members.html">Members</a></div>
+                        <div class="dropdown">
+                            <a href="members.html">Members</a>
+                        </div>
                     </div>
                     <a href="prayer-times.html">Prayer Times</a>
                     <a href="events.html">Events</a>
-                    <a class="active" href="madrasah.html">Madrasah</a>
+                    <a class="active" href="madrasah.html">AlUmmah Islamic Education</a>
                     <a href="services.html">Services</a>
                     <a href="media.html">Media</a>
                     <a href="get-involved.html">Get Involved</a>
                 </div>
+
                 <div class="actions">
                     <a class="donate" href="get-involved.html"><i class="fa-regular fa-heart"></i> Donate Now <i class="coin fa-solid fa-moon"></i></a>
-                    <a class="search" href="#" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
                 </div>
+
+                <!-- Hamburger icon for mobile view -->
+                <button class="hamburger-btn" id="masjidHamburger" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </nav>
+
+
+                <!-- Mobile Sidebar Overlay -->
+                <div class="masjid-sidebar-overlay" id="masjidOverlay"></div>
+
+                <!-- Mobile Sidebar Panel -->
+                <aside class="masjid-sidebar" id="masjidSidebar">
+                    <div class="sidebar-header">
+                        <button class="sidebar-close-btn" id="masjidSidebarClose" aria-label="Close menu">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar-content">
+                        <ul class="sidebar-links">
+                            <li><a href="index.html" ><i class="fa-solid fa-house"></i> Home</a></li>
+                            <li class="has-submenu ">
+                                <a href="#" class="submenu-toggle"><span><i class="fa-solid fa-circle-info"></i> About</span> <i class="fa-solid fa-chevron-down chevron"></i></a>
+                                <ul class="submenu ">
+                                    <li><a href="about.html" ><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                                    <li><a href="members.html" ><i class="fa-solid fa-chevron-right"></i> Members</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="prayer-times.html" ><i class="fa-solid fa-clock"></i> Prayer Times</a></li>
+                            <li><a href="events.html" ><i class="fa-solid fa-calendar-days"></i> Events</a></li>
+                            <li><a href="madrasah.html" class="active"><i class="fa-solid fa-book-quran"></i> AlUmmah Education</a></li>
+                            <li><a href="services.html" ><i class="fa-solid fa-hand-holding-heart"></i> Services</a></li>
+                            <li><a href="media.html" ><i class="fa-solid fa-photo-film"></i> Media</a></li>
+                            <li><a href="get-involved.html" ><i class="fa-solid fa-circle-question"></i> Get Involved</a></li>
+                            <li class="cta-li">
+                                <a class="sidebar-donate-btn" href="get-involved.html">
+                                    <i class="fa-solid fa-heart"></i> Donate Now
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
 
             <section class="page-hero">
                 <div>
@@ -323,7 +369,7 @@
             </footer>
         </section>
     </div>
-    <a class="whatsapp" href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    
 </main>
 <script src="main.js"></script>
 </body>
